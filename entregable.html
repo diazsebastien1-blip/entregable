@@ -1,0 +1,62 @@
+# =========================
+# 1. CREAR ARCHIVO HTML
+# =========================
+cat <<EOF > index.html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>E-commerce</title>
+</head>
+<body>
+
+    <h1>Tienda en línea</h1>
+
+    <div>
+        <h2>Producto 1</h2>
+        <img src="https://storage.googleapis.com/TU-BUCKET/producto1.jpg" width="200">
+    </div>
+
+    <div>
+        <h2>Producto 2</h2>
+        <img src="https://storage.googleapis.com/TU-BUCKET/producto2.jpg" width="200">
+    </div>
+
+</body>
+</html>
+EOF
+
+
+# =========================
+# 2. CREAR DOCKERFILE
+# =========================
+cat <<EOF > Dockerfile
+FROM nginx:alpine
+
+RUN rm -rf /usr/share/nginx/html/*
+
+COPY index.html /usr/share/nginx/html/
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]
+EOF
+
+
+# =========================
+# 3. CONSTRUIR IMAGEN
+# =========================
+docker build -t ecommerce-app .
+
+
+# =========================
+# 4. EJECUTAR CONTENEDOR
+# =========================
+docker run -d -p 8080:80 ecommerce-app
+
+
+# =========================
+# 5. ACCEDER
+# =========================
+# Abre en tu navegador:
+# http://localhost:8080
